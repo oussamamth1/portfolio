@@ -11,6 +11,7 @@ import {
   PlayCircle,
   Smartphone,
   Dumbbell,
+  QrCode,
 } from "lucide-react";
 
 // Apple logo SVG
@@ -44,6 +45,33 @@ const ProjectsSection = () => {
   }, [activeVideoId]);
 
   const projects = [
+    {
+      title: "ScanGo: Scan, Order & Pay",
+      company: "Personal Project",
+      period: "2025–2026",
+      location: "Tunisia",
+      description:
+        "Multi-business ordering platform for cafés, restaurants, bakeries, shops and pharmacies. Customers scan a table QR or open the website to browse the menu, order at the table, at the counter or online for delivery, and follow their order live. Owners and staff run everything from the same app: live kitchen board, open tabs and bill splitting, tables, menu editor, loyalty points, customer credit, cash close, expenses and suppliers.",
+      icon: QrCode,
+      category: "Mobile & Web (Flutter)",
+      technologies: ["Flutter", "Dart", "Riverpod", "Firebase", "Firestore", "Firebase Auth", "FCM", "go_router", "flutter_map", "i18n (EN/FR/AR)"],
+      highlights: [
+        "One Flutter codebase for Android and the web, live at scango-coffee-app.web.app",
+        "Table QR ordering with live order status and real-time reserved tables",
+        "Staff side: kitchen board, open tabs, shared bills, today's revenue and cash close",
+        "Loyalty program, customer credit accounts, expenses and supplier tracking",
+        "Each business picks its own brand colour and a promo picture slider for its menu",
+        "Fully translated into English, French and Arabic, with right-to-left layout",
+        "Runs on Firebase's free plan: role-based Firestore security rules, no paid backend",
+      ],
+      status: "In Progress",
+      github: "",
+      appStore: "",
+      playStore: "",
+      website: "https://scango-coffee-app.web.app",
+      imageUrl: "",
+      portrait: false,
+    },
     {
       title: "AI Fitness Coach",
       company: "Personal Project",
@@ -295,7 +323,7 @@ const ProjectsSection = () => {
                     )}
 
                     {/* Actions */}
-                    {(project.github || project.appStore || project.playStore || project.videoId) && (
+                    {(project.github || project.appStore || project.playStore || project.website || project.videoId) && (
                       <div className="flex flex-wrap gap-2 pt-3 border-t border-border/60 mt-1">
                     {project.appStore && project.appStore.trim() !== "" && (
                       <Button
@@ -321,6 +349,20 @@ const ProjectsSection = () => {
                         <a href={project.playStore} target="_blank" rel="noreferrer">
                           <PlayStoreIcon />
                           <span>Play Store</span>
+                        </a>
+                      </Button>
+                    )}
+
+                    {project.website && project.website.trim() !== "" && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        asChild
+                        className="gap-2 border-border/70 hover:border-violet/40 hover:text-violet hover:bg-violet/5"
+                      >
+                        <a href={project.website} target="_blank" rel="noreferrer">
+                          <ExternalLink className="h-4 w-4" />
+                          <span>Live Demo</span>
                         </a>
                       </Button>
                     )}
