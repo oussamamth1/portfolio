@@ -11,6 +11,9 @@ import {
   PlayCircle,
   Smartphone,
   Dumbbell,
+  QrCode,
+  ScanFace,
+  Gem,
 } from "lucide-react";
 
 // Apple logo SVG
@@ -44,6 +47,82 @@ const ProjectsSection = () => {
   }, [activeVideoId]);
 
   const projects = [
+    {
+      title: "ScanGo: Scan, Order & Pay",
+      company: "Personal Project",
+      period: "2025–2026",
+      location: "Tunisia",
+      description:
+        "Multi-business ordering platform for cafés, restaurants, bakeries, shops and pharmacies. Customers scan a table QR or open the website to browse the menu, order at the table, at the counter or online for delivery, and follow their order live. Owners and staff run everything from the same app: live kitchen board, open tabs and bill splitting, tables, menu editor, loyalty points, customer credit, cash close, expenses and suppliers.",
+      icon: QrCode,
+      category: "Mobile & Web (Flutter)",
+      technologies: ["Flutter", "Dart", "Riverpod", "Firebase", "Firestore", "Firebase Auth", "FCM", "go_router", "flutter_map", "i18n (EN/FR/AR)"],
+      highlights: [
+        "One Flutter codebase for Android and the web, live at scango-coffee-app.web.app",
+        "Table QR ordering with live order status and real-time reserved tables",
+        "Staff side: kitchen board, open tabs, shared bills, today's revenue and cash close",
+        "Loyalty program, customer credit accounts, expenses and supplier tracking",
+        "Each business picks its own brand colour and a promo picture slider for its menu",
+        "Fully translated into English, French and Arabic, with right-to-left layout",
+        "Runs on Firebase's free plan: role-based Firestore security rules, no paid backend",
+      ],
+      status: "In Progress",
+      github: "",
+      appStore: "",
+      playStore: "",
+      website: "https://scango-coffee-app.web.app",
+      imageUrl: "",
+      portrait: false,
+    },
+    {
+      title: "Face Check: Officer App",
+      company: "Personal Project",
+      period: "2026",
+      location: "Tunisia",
+      description:
+        "Mobile app for police officers: take or choose a photo, and the Face Check server compares it with registered people and returns possible matches with a similarity score. Built privacy-first: every result is clearly marked as a possible match, not a confirmed identity, so the officer always checks the person's ID document, and checked photos never stay on the device.",
+      icon: ScanFace,
+      category: "Mobile (Flutter + Face Recognition)",
+      technologies: ["Flutter", "Dart", "REST API", "Face Recognition", "image_picker", "Secure Storage", "Render"],
+      highlights: [
+        "Camera or gallery photo → possible matches with similarity scores",
+        "Clear \"possible match, not a confirmed identity\" warning on every result",
+        "Photos downscaled to 1280 px before upload; face detection runs on the server",
+        "Checked photos deleted from the device after each check, including camera leftovers",
+        "Officer ID written to the server audit log; API key kept in Keychain / Keystore",
+      ],
+      status: "Completed",
+      github: "https://github.com/oussamamth1/face-check-app",
+      appStore: "",
+      playStore: "",
+      videoId: "Dw-8baMMsSo",
+      imageUrl: "",
+      portrait: false,
+    },
+    {
+      title: "Jewels Wabel Trading Company",
+      company: "Freelance",
+      period: "2026",
+      location: "Saudi Arabia",
+      description:
+        "Bilingual (English / Arabic) company website for a Saudi importer and wholesale distributor of premium chocolates and confectionery, the exclusive Bogutti distributor in the Kingdom. Presents its brands, its refrigerated cold-chain fleet and its coverage of Riyadh, Qassim and Hail, with WhatsApp quote requests.",
+      icon: Gem,
+      category: "Web (HTML / CSS / JS)",
+      technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "RTL / Arabic", "SEO"],
+      highlights: [
+        "One-click English ⇄ Arabic switch with full right-to-left layout, remembered per visitor",
+        "Opens in Arabic automatically for Arabic-language browsers",
+        "Brand, fleet and coverage sections with key figures (~800 clients, 11 refrigerated vehicles)",
+        "WhatsApp \"request a quote\" call to action and direct sales contacts",
+        "Lightweight static site: no framework, fast on mobile, SEO meta tags",
+      ],
+      status: "Completed",
+      github: "https://github.com/oussamamth1/jewels-wabel-site",
+      appStore: "",
+      playStore: "",
+      imageUrl: "/jewels-wabel.jpg",
+      portrait: false,
+    },
     {
       title: "AI Fitness Coach",
       company: "Personal Project",
@@ -295,7 +374,7 @@ const ProjectsSection = () => {
                     )}
 
                     {/* Actions */}
-                    {(project.github || project.appStore || project.playStore || project.videoId) && (
+                    {(project.github || project.appStore || project.playStore || project.website || project.videoId) && (
                       <div className="flex flex-wrap gap-2 pt-3 border-t border-border/60 mt-1">
                     {project.appStore && project.appStore.trim() !== "" && (
                       <Button
@@ -321,6 +400,20 @@ const ProjectsSection = () => {
                         <a href={project.playStore} target="_blank" rel="noreferrer">
                           <PlayStoreIcon />
                           <span>Play Store</span>
+                        </a>
+                      </Button>
+                    )}
+
+                    {project.website && project.website.trim() !== "" && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        asChild
+                        className="gap-2 border-border/70 hover:border-violet/40 hover:text-violet hover:bg-violet/5"
+                      >
+                        <a href={project.website} target="_blank" rel="noreferrer">
+                          <ExternalLink className="h-4 w-4" />
+                          <span>Live Demo</span>
                         </a>
                       </Button>
                     )}
